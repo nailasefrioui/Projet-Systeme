@@ -1,21 +1,17 @@
 #!/bin/bash
+# Usage : ./main.sh fichier_spectre [pas]
 
-python3 intensite.py
+if [ $# -lt 1 ]; then
+    echo "Usage : $0 fichier_spectre [pas]"
+    exit 1
+fi
 
-def main():
-if len(sys.argv)<2:
-	print("usage:python3 intensite.py <fichier_spectre> [taille_fenetre] [fichier_index]") 
-	sys.exit(1)
-	spectrum_file=sys.argv[1]
+fichier="$1"
+pas="${2:-10}"    # 10 par défaut
 
-if not os.path.isfile(spectrum_file):
-	print(f"Erreur : fichier introuvable  -> {spectrum_file}")
-	sys.exit(1)
-	step=10.0
+if [ ! -f "$fichier" ]; then
+    echo "Erreur : fichier '$fichier' introuvable"
+    exit 1
+fi
 
-if len(sys.argv)>=3
-	try:
-	step =float(sys.argv[2]]
-	if step <=0:
-	 raise ValeurError
-	except("Erreur: la taile de fenetre  
+python3 intensite.py "$fichier" "$pas"
